@@ -1,0 +1,110 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color-scheme: light;
+    background: #eaf0e2;
+    color: #263d31;
+    --ink: #263d31;
+    --muted: #4f675b;
+    --green: #275340;
+    --paper: #fffaf0;
+    --line: #d6d3bc;
+    --soil: #efe8d5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1060px, 100%); margin: auto; padding: clamp(20px, 5vw, 60px); }
+header { margin-bottom: clamp(25px, 5vw, 44px); }
+h1, h2, p { margin: 0; }
+
+h1, h2 {
+    font-family: Georgia, serif;
+    font-weight: 450;
+    letter-spacing: -.055em;
+}
+
+h1 { font-size: clamp(2.45rem, 7vw, 4.65rem); line-height: 1.02; margin: .14em 0; }
+h2 { font-size: clamp(1.65rem, 4vw, 2.3rem); line-height: 1.03; }
+.farm-name, .source-caption { color: var(--muted); font-size: .75rem; font-weight: 700; }
+.farm-name { text-transform: uppercase; letter-spacing: .14em; }
+.source-caption { margin-bottom: 5px; }
+.intro, .hint { color: var(--muted); line-height: 1.45; }
+.hint { font-size: .81rem; margin-top: 10px; }
+.hint.error { color: #8f391f; }
+
+.workspace { display: grid; grid-template-columns: minmax(215px, 275px) minmax(0, 1fr); gap: 17px; align-items: start; }
+.asset-controls, .preview-card {
+    min-width: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(13px, 2.5vw, 23px);
+    box-shadow: 0 10px 24px #364b2d12;
+}
+
+label { display: inline-block; color: var(--muted); font-size: .8rem; font-weight: 700; }
+button, select { font: inherit; }
+button, select {
+    min-height: 44px;
+    border: 1px solid #a5b49e;
+    border-radius: 9px;
+    background: #fdfbf2;
+    color: var(--ink);
+    padding: 8px 11px;
+}
+select { width: 100%; margin-top: 5px; }
+button { cursor: pointer; font-size: .85rem; font-weight: 700; }
+button:disabled { cursor: default; opacity: .55; }
+button:hover:enabled { background: #e4ebda; }
+button.primary { color: white; background: var(--green); border-color: var(--green); }
+button.primary:hover:enabled { background: #34674e; }
+button.secondary, a.secondary {
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    text-align: left;
+    text-decoration: underline;
+    min-height: 44px;
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    font-size: .8rem;
+    font-weight: 650;
+}
+:where(button, select, input, a):focus-visible { outline: 2px solid #426b42; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.specification { margin: 15px 0; padding: 13px; background: var(--soil); border-radius: 11px; display: grid; gap: 9px; }
+.specification div { display: grid; gap: 2px; }
+.specification span { font-size: .72rem; color: var(--muted); font-weight: 700; }
+.specification strong, .specification code { font-size: .83rem; overflow-wrap: anywhere; }
+.asset-file-actions { display: grid; gap: 7px; }
+.asset-file-actions .secondary + .secondary { margin-top: -7px; }
+.preview-heading { display: flex; justify-content: space-between; align-items: end; gap: 10px; margin-bottom: 12px; }
+.grid-control { display: flex; align-items: center; gap: 4px; min-height: 32px; text-align: right; }
+.grid-control input { accent-color: var(--green); min-width: 15px; }
+
+.stage {
+    min-height: 222px;
+    height: clamp(222px, 31vw, 335px);
+    border: 1px solid #c3d4b3;
+    border-radius: 13px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 47% 70%, #d8e6c6, #e8efda 75%);
+}
+.stage.checker {
+    background: repeating-conic-gradient(#fbfbf3 0 25%, #dfdfcf 0 50%) 0 0 / 20px 20px;
+    border-color: var(--line);
+}
+.stage canvas { display: block; width: 100%; height: 100%; }
+.preview-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.field { flex: 1 1 130px; }
+.preview-controls button { min-width: 90px; }
+.timeline { display: grid; grid-template-columns: auto minmax(50px, 1fr) 3.9rem; gap: 10px; align-items: center; min-height: 44px; margin-top: 5px; }
+.timeline input { width: 100%; accent-color: var(--green); }
+.timeline output { color: var(--muted); font-size: .8rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 655px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .preview-heading { align-items: start; }
+}

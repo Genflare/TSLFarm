@@ -1,0 +1,36 @@
+{
+  "name": "tslfarm",
+  "description": "Portrait idle farming game with illustrated fruit workers, offline saves, and local creator tools.",
+  "version": "1.4.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Genflare/TSLFarm.git"
+  },
+  "author": "Genflare",
+  "license": "MIT",
+  "licenseUrl": "http://www.opensource.org/licenses/mit-license.php",
+  "bugs": {
+    "url": "https://github.com/Genflare/TSLFarm/issues"
+  },
+  "homepage": "https://github.com/Genflare/TSLFarm#readme",
+  "scripts": {
+    "dev": "vite --config vite/config.dev.mjs",
+    "build": "vite build --config vite/config.prod.mjs",
+    "dev-nolog": "vite --config vite/config.dev.mjs",
+    "build-nolog": "vite build --config vite/config.prod.mjs",
+    "release": "node scripts/release.mjs build",
+    "release:verify": "node scripts/release.mjs verify",
+    "preview": "vite preview --config vite/config.prod.mjs --host 127.0.0.1",
+    "expand": "node tools/expansion-editor/server.mjs",
+    "assets": "node tools/asset-workshop/server.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "terser": "^5.39.0",
+    "vite": "^6.3.1"
+  },
+  "dependencies": {
+    "phaser": "4.0.0"
+  }
+}

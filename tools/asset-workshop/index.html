@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf0e2">
+  <link rel="icon" href="/preview/plot" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <title>Asset workshop · TSL Farm</title>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="farm-name">The Skin Lovers Farm</p>
+      <h1>Asset workshop</h1>
+      <p class="intro">Preview the current game artwork or check a replacement PNG locally before you ship it.</p>
+    </header>
+
+    <div class="workspace">
+      <aside class="asset-controls" aria-label="Asset controls">
+        <label for="asset-select">Artwork</label>
+        <select id="asset-select" disabled></select>
+
+        <div class="specification">
+          <div><span>Required file size</span><strong id="sheet-size">—</strong></div>
+          <div><span>Layout</span><strong id="sheet-layout">—</strong></div>
+          <div><span>Export filename</span><code id="sheet-name">—</code></div>
+        </div>
+
+        <div class="asset-file-actions">
+          <button id="choose-file" type="button" disabled>Choose replacement PNG</button>
+          <input id="replacement-file" type="file" accept="image/png,.png" hidden>
+          <button class="primary" id="export-file" type="button" disabled>Download replacement</button>
+          <button id="discard-file" class="secondary" type="button" hidden>Discard replacement</button>
+          <a id="download-current" class="secondary" hidden>Download current sheet</a>
+        </div>
+        <p id="file-status" class="hint" role="status"></p>
+        <p id="publish-note" class="hint" hidden>Put the exported file in <code>public/assets/</code> and build the game to publish it.</p>
+      </aside>
+
+      <section class="preview-card" aria-labelledby="asset-title">
+        <div class="preview-heading">
+          <div>
+            <p id="source-caption" class="source-caption">Current game art</p>
+            <h2 id="asset-title">Preview</h2>
+          </div>
+          <label class="grid-control"><input type="checkbox" id="alpha-grid"> Transparency grid</label>
+        </div>
+
+        <div id="stage" class="stage">
+          <canvas id="art-preview" role="img" aria-label="Asset preview at game scale"></canvas>
+        </div>
+
+        <div class="preview-controls">
+          <div id="clip-control" class="field" hidden>
+            <label for="clip-select">Clip</label>
+            <select id="clip-select"></select>
+          </div>
+          <div id="stage-control" class="field" hidden>
+            <label for="stage-select">Growth stage</label>
+            <select id="stage-select"></select>
+          </div>
+          <div class="field">
+            <label for="zoom-select">Preview scale</label>
+            <select id="zoom-select">
+              <option value="1">Game size</option>
+              <option value="2">Detail</option>
+            </select>
+          </div>
+          <button id="play" type="button" hidden>Play clip</button>
+        </div>
+        <div id="timeline" class="timeline" hidden>
+          <label for="frame-select">Frame</label>
+          <input type="range" id="frame-select" min="0" max="0" value="0">
+          <output for="frame-select" id="frame-output" aria-live="off"></output>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/workshop.mjs"></script>
+</body>
+</html>

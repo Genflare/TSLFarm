@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farm expansion editor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div>
+        <p class="brand">TSL Farm</p>
+        <h1>Expansion editor</h1>
+        <p>Plan plot layouts for future releases. This draft stays on this computer.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="open-draft">Open draft</button>
+        <input type="file" id="draft-file" accept=".json,application/json" hidden>
+        <button type="button" class="primary" id="export-draft">Export draft</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <aside class="locations">
+        <h2>Locations</h2>
+        <ul id="location-list" class="location-list"></ul>
+        <details id="add-location">
+          <summary>Add location</summary>
+          <form id="location-form">
+            <label for="new-name">Name</label>
+            <input id="new-name" name="name" required>
+            <label for="new-id">Stable ID</label>
+            <input id="new-id" name="id" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="orchard-hill" aria-describedby="id-hint" required>
+            <p id="id-hint" class="hint">Use lowercase letters, numbers and hyphens.</p>
+            <button type="submit" class="primary">Create location</button>
+          </form>
+        </details>
+      </aside>
+      <section id="editor" class="editor" aria-labelledby="location-title" hidden>
+        <header class="editor-header">
+          <h2 id="location-title" tabindex="-1"></h2>
+          <button type="button" id="remove-location" class="quiet">Delete location</button>
+        </header>
+        <form id="rename-form" class="rename-row">
+          <div>
+            <label for="location-name">Display name</label>
+            <input id="location-name" name="name" required>
+          </div>
+          <button type="submit">Save name</button>
+          <div class="stable-id">
+            <span>Stable ID</span>
+            <code id="location-id"></code>
+          </div>
+        </form>
+        <div class="preview-row">
+          <section class="map-panel" aria-labelledby="map-title">
+            <div class="map-header">
+              <h3 id="map-title">Plot layout</h3>
+              <span id="plot-count"></span>
+            </div>
+            <canvas id="map" width="760" height="440" aria-label="Isometric plot preview" aria-describedby="map-description"></canvas>
+            <p id="map-description" class="hint">Click a grid cell to fill in its coordinates, then add the plot.</p>
+          </section>
+          <section class="plot-panel" aria-labelledby="plot-title">
+            <h3 id="plot-title">Add plot</h3>
+            <form id="plot-form">
+              <div class="coordinates">
+                <div><label for="plot-col">Column</label><input id="plot-col" name="col" type="number" step="1" required></div>
+                <div><label for="plot-row">Row</label><input id="plot-row" name="row" type="number" step="1" required></div>
+              </div>
+              <button class="primary" type="submit">Add plot</button>
+            </form>
+            <ul id="plot-list" class="plot-list" aria-label="Plot coordinates"></ul>
+          </section>
+        </div>
+      </section>
+      <p id="empty-state" class="empty-state" hidden>Add a location to start a new layout.</p>
+    </div>
+    <footer><p id="draft-status" role="status" aria-live="polite"></p></footer>
+  </main>
+  <script type="module" src="/editor.mjs"></script>
+</body>
+</html>
